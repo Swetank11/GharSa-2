@@ -11,6 +11,16 @@ const signToken = (payload: JwtPayload) => {
   return jwt.sign(payload, process.env.JWT_SECRET!, { expiresIn: "7d" });
 };
 
+const getCookieOptions = () => {
+  const isProd = process.env.NODE_ENV === "production";
+  return {
+    httpOnly: true,
+    secure: isProd,
+    sameSite: (isProd ? "none" : "lax") as "none" | "lax",
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+  };
+};
+
 // 1. Google Login / Signup
 router.post("/google", async (req: Request, res: Response) => {
   try {
@@ -45,11 +55,7 @@ router.post("/google", async (req: Request, res: Response) => {
       role: user.role,
     });
 
-    res.cookie("token", token, {
-      httpOnly: true,
-      sameSite: "lax",
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    });
+    res.cookie("token", token, getCookieOptions());
 
     return res.json({ user, token });
   } catch (err) {
@@ -86,11 +92,7 @@ router.patch("/role", async (req: Request, res: Response) => {
       role: user.role,
     });
 
-    res.cookie("token", token, {
-      httpOnly: true,
-      sameSite: "lax",
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    });
+    res.cookie("token", token, getCookieOptions());
 
     return res.json({ user, token });
   } catch (err) {
