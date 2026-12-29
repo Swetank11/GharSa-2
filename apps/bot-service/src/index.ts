@@ -3,6 +3,18 @@ import { Bot } from "grammy";
 import mongoose from "mongoose";
 import { TelegramLink } from "./models/TelegramLink.js";
 
+import http from "http";
+
+const PORT = Number(process.env.PORT) || 4005;
+http
+  .createServer((_req, res) => {
+    res.writeHead(200, { "Content-Type": "text/plain" });
+    res.end("Bot Service is running");
+  })
+  .listen(PORT, "0.0.0.0", () => {
+    console.log(`Health check server listening on port ${PORT}`);
+  });
+
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const MONGO_URI = process.env.MONGO_URI;
 const CATALOG_SERVICE_URL = process.env.CATALOG_SERVICE_URL || "http://localhost:4002";
