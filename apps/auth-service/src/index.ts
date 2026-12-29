@@ -8,7 +8,13 @@ import authRoutes from "./routes/auth.routes.js";
 const app= express();
 const PORT= process.env.PORT || 4001;
 
-app.use(cors({origin: "http://localhost:3000", credentials: true}));
+const allowedOrigins = [
+  "http://localhost:3000",
+  "https://gharsaweb.vercel.app",
+  ...(process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(",") : []),
+];
+
+app.use(cors({ origin: allowedOrigins, credentials: true }));
 app.use(express.json());
 app.use(cookieParser());
 
