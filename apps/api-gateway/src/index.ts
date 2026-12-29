@@ -13,7 +13,13 @@ const ORDER_SERVICE_URL = process.env.ORDER_SERVICE_URL || "http://localhost:400
 const DELIVERY_SERVICE_URL = process.env.DELIVERY_SERVICE_URL || "http://localhost:4004";
 const REALTIME_SERVICE_URL = process.env.REALTIME_SERVICE_URL || "http://localhost:4005";
 
-app.use(cors({ origin: "http://localhost:3000", credentials: true }));
+const allowedOrigins = [
+  "http://localhost:3000",
+  "https://gharsaweb.vercel.app",
+  ...(process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(",") : []),
+];
+
+app.use(cors({ origin: allowedOrigins, credentials: true }));
 app.use(cookieParser());
 
 // Strip client-supplied identity headers so nobody can spoof them
