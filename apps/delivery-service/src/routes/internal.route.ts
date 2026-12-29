@@ -1,7 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { Router, Request, Response, NextFunction } from "express";
 import mongoose from "mongoose";
-import { Delivery, DeliveryStatus } from "../models/Delivery.js";
+import { Delivery, DeliveryStatus } from "../models/delivery.js";
 
 
 const router = Router();
